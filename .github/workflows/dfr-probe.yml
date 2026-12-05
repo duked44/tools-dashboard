@@ -12,13 +12,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check feed and geocoder access
         run: |
+          set +e
           mkdir -p probe2
           O="Origin: https://duked44.github.io"
-          curl -sS -m 30 -D probe2/feed.headers -H "$O" -o probe2/feed.txt "https://vgov.dallascityhall.com/data/dfr-active-calls.txt" || echo "feed failed" >> probe2/errors.txt
+          curl -sS -v -m 30 -D probe2/feed.headers -H "$O" -o probe2/feed.txt "https://vgov.dallascityhall.com/data/dfr-active-calls.txt" 2> probe2/feed.verbose || echo "feed failed $?" >> probe2/errors.txt
           curl -sS -m 30 -X OPTIONS -D probe2/feed.options -H "$O" -H "Access-Control-Request-Method: GET" -o /dev/null "https://vgov.dallascityhall.com/data/dfr-active-calls.txt" || true
           curl -sS -m 30 -D probe2/geo.headers -H "$O" -o probe2/geo.json "https://gis.dallascityhall.com/arcgis/rest/services/Crm_public/CrmDallasStreetsLocator/GeocodeServer/findAddressCandidates?outFields=*&maxLocations=1&outSR=4326&f=pjson&Single+Line+Input=8300%20Park%20Ln" || echo "geo failed" >> probe2/errors.txt
-          head -c 3000 probe2/feed.txt; echo; cat probe2/feed.headers probe2/geo.headers
+          ls -la probe2; true
       - name: Commit results
+        if: always()
         run: |
           git config user.name "probe-bot"; git config user.email "actions@users.noreply.github.com"
           git add probe2; git commit -m "DFR probe 2 results" || true; git push
