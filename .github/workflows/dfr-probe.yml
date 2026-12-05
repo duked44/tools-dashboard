@@ -10,17 +10,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check feed and geocoder access
+      - name: Read feed with full certificate verification
         run: |
           set +e
-          mkdir -p probe2
-          O="Origin: https://duked44.github.io"
-          curl -sS -v -m 30 -D probe2/feed.headers -H "$O" -o probe2/feed.txt "https://vgov.dallascityhall.com/data/dfr-active-calls.txt" 2> probe2/feed.verbose || echo "feed failed $?" >> probe2/errors.txt
-          curl -sS -m 30 -X OPTIONS -D probe2/feed.options -H "$O" -H "Access-Control-Request-Method: GET" -o /dev/null "https://vgov.dallascityhall.com/data/dfr-active-calls.txt" || true
-          curl -sS -m 30 -D probe2/geo.headers -H "$O" -o probe2/geo.json "https://gis.dallascityhall.com/arcgis/rest/services/Crm_public/CrmDallasStreetsLocator/GeocodeServer/findAddressCandidates?outFields=*&maxLocations=1&outSR=4326&f=pjson&Single+Line+Input=8300%20Park%20Ln" || echo "geo failed" >> probe2/errors.txt
-          ls -la probe2; true
+          mkdir -p probe3
+          # The server leaves out its intermediate certificate. Fetch that intermediate from the
+          # issuer (the URL inside the server's own certificate) and verify against system roots + it.
+          echo | openssl s_client -connect vgov.dallascityhall.com:443 -servername vgov.dallascityhall.com 2>/dev/null | openssl x509 -noout -text > probe3/leaf.txt
+          AIA=$(grep -oE 'CA Issuers - URI:[^ ]+' probe3/leaf.txt | head -1 | sed 's/CA Issuers - URI://')
+          echo "AIA=$AIA" > probe3/chain.txt
+          curl -sS -m 30 -o inter.der "$AIA" && openssl x509 -inform DER -in inter.der -out inter.pem && openssl x509 -in inter.pem -noout -subject -issuer >> probe3/chain.txt
+          cat /etc/ssl/certs/ca-certificates.crt inter.pem > bundle.pem
+          for O in "https://duked44.github.io" "https://dallascityhall.com"; do
+            n=$(echo $O | sed 's#https://##;s#[^a-z]#_#g')
+            curl -sS --cacert bundle.pem -m 30 -D probe3/h_$n.txt -H "Origin: $O" -o probe3/feed_$n.txt "https://vgov.dallascityhall.com/data/dfr-active-calls.txt" 2>> probe3/errors.txt
+          done
+          ls -la probe3
       - name: Commit results
         if: always()
         run: |
           git config user.name "probe-bot"; git config user.email "actions@users.noreply.github.com"
-          git add probe2; git commit -m "DFR probe 2 results" || true; git push
+          git add probe3; git commit -m "DFR probe 3 results" || true; git push
