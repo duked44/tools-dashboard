@@ -1,0 +1,26 @@
+1 https://dallascityhall.com/Style Library/js/jquery-3.5.1.min.js
+2 https://dallascityhall.com/Style Library/js/bootstrap.js
+3 https://dallascityhall.com/Style Library/js/respond.min.js
+4 https://dallascityhall.com/Style Library/js/modernizr.custom.js
+5 https://dallascityhall.com/Style Library/jquery.mousewheel-3.0.6.pack.js
+6 https://dallascityhall.com/Style Library/jquery.fancybox.pack.js
+7 https://dallascityhall.com/Style Library/COD_design/js/jquery.dropdown_ori.js
+8 https://dallascityhall.com/SiteAssets/event-tracking-header.js
+9 https://dallascityhall.com/SiteAssets/Feedback/Feedback-Button.js
+10 https://dallascityhall.com/_layouts/15/1033/initstrings.js?rev=PwfqGMCAYeGaq4UXoAzNyA%3D%3DTAG0
+11 https://dallascityhall.com/_layouts/15/init.js?rev=DYE3cedRmoawSt01VBdEbg%3D%3DTAG0
+12 https://dallascityhall.com/_layouts/15/theming.js?rev=1ynWt6nLEOEdBs3AwvIoMw%3D%3DTAG0
+13 https://dallascityhall.com/ScriptResource.axd?d=NJmAwtEo3Ipnlaxl6CMhvtk2u98AqJ-w5NPdPGi-lyiwfu0wWM_uGcJGQWXT9Eyv3nxeD4POmS6lpw_2UibO3gDw6Y9pwtTqXJKOXCY0kmddwqes5UOdxaJfjC36eurWYAddwekz9GMieYM9Y7bl0rdB15daUbUWCYG2o0pkges1&amp;t=ffffffffbec1863d
+14 https://dallascityhall.com/_layouts/15/blank.js?rev=E5awR%2Bfykt6gXvqtGE19XA%3D%3DTAG0
+15 https://dallascityhall.com/ScriptResource.axd?d=dwY9oWetJoJoVpgL6Zq8OHD7X9ZR-Mk2Ht3GP9cklPClRIDHI8D4R5i5od0ciyLiJGDHpB-9BVjH1hrFnp3eiieJbxaEUSanajrYHb-WgtXJPw0bjx_VZFkM8iPl71A0U_8jJKu4QTjLdPdO7ZquQxpEsJPWy9CCJ5rw1ak7mhc1&amp;t=ffffffffbec1863d
+16 https://dallascityhall.com/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZOSf6H-kYB7dHo-rJXTANvFubJNoGUeR-xtoXf_YI4CQKKggXn9_Z1j95v73K6uyTA2&amp;t=639190653332169432
+17 https://dallascityhall.com/_layouts/15/blank.js?rev=E5awR%2Bfykt6gXvqtGE19XA%3D%3DTAG0
+18 https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.4/jquery.min.js
+19 https://dallascityhall.com/Style%20Library/js/underscore-min.js
+20 https://stackpath.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js
+21 https://unpkg.com/leaflet@1.4.0/dist/leaflet.js
+22 https://unpkg.com/esri-leaflet@2.2.3/dist/esri-leaflet.js
+23 https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js
+24 https://dallascityhall.com/departments/Fire-Rescue/SiteAssets/activeCalls-2-call.js
+25 https://dallascityhall.com/Style Library/js/dch-responsive.js
+26 https://dallascityhall.com/Style Library/js/jquery.dlmenu.js
