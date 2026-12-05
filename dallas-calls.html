@@ -280,7 +280,7 @@ function core(n){let t=n.split(" ");if(t.length>1&&DIRS.has(t[0]))t=t.slice(1);i
 function variants(raw){
   let s=norm(raw).replace(/\b(NB|SB|EB|WB)$/,"").replace(/\bSERV(ICE)?( RD)?\b/g," ").replace(/\bTEXPRESS\b/g," ").replace(/\bRAMP\b/g," ").replace(/\s+/g," ").trim();
   const out=new Set([s]);
-  const AL=[[/\bL B J\b/,"LYNDON B JOHNSON"],[/\bLBJ\b/,"LYNDON B JOHNSON"],[/\bFT\b/,"FORT"],[/\bMLK\b/,"MARTIN LUTHER KING JR"],[/\bI ?(\d+)\b/,"I $1"],[/\bIH ?(\d+)\b/,"I $1"],[/\bUS ?(\d+)\b/,"US HWY $1"],[/\bSH ?(\d+)\b/,"STATE HWY $1"]];
+  const AL=[[/^NORTH /,"N "],[/^SOUTH /,"S "],[/^EAST /,"E "],[/^WEST /,"W "],[/\bL B J\b/,"LYNDON B JOHNSON"],[/\bLBJ\b/,"LYNDON B JOHNSON"],[/\bFT\b/,"FORT"],[/\bMLK\b/,"MARTIN LUTHER KING JR"],[/\bI ?(\d+)\b/,"I $1"],[/\bIH ?(\d+)\b/,"I $1"],[/\bUS ?(\d+)\b/,"US HWY $1"],[/\bSH ?(\d+)\b/,"STATE HWY $1"]];
   for(const [re,rep] of AL)for(const v of [...out])if(re.test(v))out.add(v.replace(re,rep).replace(/\s+/g," ").trim());
   return [...out].filter(Boolean);
 }
@@ -290,47 +290,56 @@ function namesFor(raw){
 }
 function segPts(seg){const b=ST.b,k=ST.k,p=[];for(let i=2;i<seg.length;i+=2)p.push([b[0]+seg[i]/k,b[1]+seg[i+1]/k]);return p}
 function along(pts,t){if(pts.length===1)return pts[0];let L=0;const ls=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],(pts[i][1]-pts[i-1][1])*1.19);ls.push(d);L+=d}let goal=t*L;for(let i=0;i<ls.length;i++){if(goal<=ls[i]||i===ls.length-1){const f=ls[i]?Math.min(1,goal/ls[i]):0;return [pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}goal-=ls[i]}return pts[pts.length-1]}
-function blockPoint(raw,block){
+// Rough middle of each Dallas Police patrol division: only used to pick between same-named streets in different towns.
+const DIV={"CENTRAL":[32.79,-96.79],"CENTRAL BUSINESS DISTRICT":[32.781,-96.799],"NORTH CENTRAL":[32.93,-96.79],"NORTHEAST":[32.87,-96.71],"NORTHWEST":[32.85,-96.86],"SOUTH CENTRAL":[32.70,-96.77],"SOUTHEAST":[32.74,-96.69],"SOUTHWEST":[32.70,-96.88]};
+const CITY_C=[32.80,-96.79];
+function pickNearest(cands,div){
+  // cands: [{pt:[lon,lat],...}] -> {best, sure}
+  const c=DIV[norm(div)]||CITY_C;
+  const ds=cands.map(h=>({h,d:distMi(c,[h.pt[1],h.pt[0]])})).sort((a,b)=>a.d-b.d);
+  const best=ds[0].h;
+  const rival=ds.find(x=>distMi([x.h.pt[1],x.h.pt[0]],[best.pt[1],best.pt[0]])>0.25);
+  const sure=!rival||rival.d-ds[0].d>2;
+  return {best,sure};
+}
+function blockPoint(raw,block,div){
   const {names,exact}=namesFor(raw);if(!names.length)return null;
-  const target=block+50;const hits=[];let near=null;
+  const target=block+50;const hits=[],near=[];
   for(const n of names)for(const seg of ST.s[n]){const lo=seg[0],hi=seg[1];
-    if(target>=lo&&target<=hi){hits.push({n,pt:along(segPts(seg),hi>lo?(target-lo)/(hi-lo):.5)})}
-    else{const gap=target<lo?lo-target:target-hi;if(!near||gap<near.gap)near={gap,n,pt:segPts(seg)[target<lo?0:seg.length/2-2]}}}
-  if(hits.length){
-    // several matches (e.g. "Central" fits more than one street): keep it only if they agree
-    const a=hits[0].pt;const spread=Math.max(...hits.map(h=>distMi([a[1],a[0]],[h.pt[1],h.pt[0]])));
-    if(spread<0.25)return {lat:a[1],lon:a[0],q:exact?"block":"approx"};
-    return {lat:a[1],lon:a[0],q:"approx"};
-  }
-  if(near&&near.gap<=300)return {lat:near.pt[1],lon:near.pt[0],q:"approx"};
+    if(target>=lo&&target<=hi)hits.push({n,pt:along(segPts(seg),hi>lo?(target-lo)/(hi-lo):.5)});
+    else{const gap=target<lo?lo-target:target-hi;if(gap<=300)near.push({gap,n,pt:segPts(seg)[target<lo?0:seg.length/2-2]})}}
+  if(hits.length){const {best,sure}=pickNearest(hits,div);return {lat:best.pt[1],lon:best.pt[0],q:exact&&sure?"block":"approx"}}
+  if(near.length){const {best}=pickNearest(near,div);return {lat:best.pt[1],lon:best.pt[0],q:"approx"}}
   return null;
 }
-function crossPoint(rawA,rawB){
+function crossPoint(rawA,rawB,div){
   const A=namesFor(rawA),B=namesFor(rawB);if(!A.names.length||!B.names.length)return null;
   const edges=names=>{const out=[];for(const n of names)for(const seg of ST.s[n]){const p=segPts(seg);for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i];out.push([a,b,Math.min(a[0],b[0]),Math.max(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[1],b[1])])}}return out};
   const EA=edges(A.names),EB=edges(B.names),M=0.0015; // ~150 m slack
-  let best=null;
+  const hits=[];let close=null;
   for(const ea of EA)for(const eb of EB){
     if(ea[3]+M<eb[2]||eb[3]+M<ea[2]||ea[5]+M<eb[4]||eb[5]+M<ea[4])continue;
     const [p1,p2]=ea,[p3,p4]=eb;const d1x=p2[0]-p1[0],d1y=p2[1]-p1[1],d2x=p4[0]-p3[0],d2y=p4[1]-p3[1];
     const den=d1x*d2y-d1y*d2x;
     if(Math.abs(den)>1e-14){const t=((p3[0]-p1[0])*d2y-(p3[1]-p1[1])*d2x)/den,u=((p3[0]-p1[0])*d1y-(p3[1]-p1[1])*d1x)/den;
-      if(t>=-0.02&&t<=1.02&&u>=-0.02&&u<=1.02){const pt=[p1[0]+t*d1x,p1[1]+t*d1y];best={d:0,pt};break}}
-    // no crossing: closest endpoints (streets that meet at a T or are split by a median)
-    for(const a of [p1,p2])for(const b of [p3,p4]){const d=distMi([a[1],a[0]],[b[1],b[0]]);if(!best||d<best.d)best={d,pt:[(a[0]+b[0])/2,(a[1]+b[1])/2]}}
+      if(t>=-0.02&&t<=1.02&&u>=-0.02&&u<=1.02){hits.push({pt:[p1[0]+t*d1x,p1[1]+t*d1y]});continue}}
+    // no crossing: nearest endpoints (streets that meet at a T or are split by a median)
+    for(const a of [p1,p2])for(const b of [p3,p4]){const d=distMi([a[1],a[0]],[b[1],b[0]]);
+      if(d<0.06)hits.push({pt:[(a[0]+b[0])/2,(a[1]+b[1])/2]});else if(!close||d<close.d)close={d,pt:[(a[0]+b[0])/2,(a[1]+b[1])/2]}}
   }
-  if(!best||best.d>0.4)return null;
-  return {lat:best.pt[1],lon:best.pt[0],q:best.d<0.06&&A.exact&&B.exact?"cross":"approx"};
+  if(hits.length){const {best,sure}=pickNearest(hits,div);return {lat:best.pt[1],lon:best.pt[0],q:A.exact&&B.exact&&sure?"cross":"approx"}}
+  if(close&&close.d<=0.4)return {lat:close.pt[1],lon:close.pt[0],q:"approx"};
+  return null;
 }
 const geoCache=new Map();
 function locate(c){
   if(!ST)return null;
-  const key=(c.block||"")+"|"+c.location;if(geoCache.has(key))return geoCache.get(key);
+  const key=(c.block||"")+"|"+c.location+"|"+(c.division||"");if(geoCache.has(key))return geoCache.get(key);
   let r=null;
   const parts=String(c.location||"").split("/").map(s=>s.trim()).filter(Boolean);
-  if(parts.length>=2)r=crossPoint(parts[0],parts[1]);
-  else if(parts.length===1){const b=parseInt(c.block,10);r=isFinite(b)?blockPoint(parts[0],b):null;
-    if(!r){const m=parts[0].match(/^(\d+)\s+(.*)$/);if(m)r=blockPoint(m[2],+m[1])}}
+  if(parts.length>=2)r=crossPoint(parts[0],parts[1],c.division);
+  else if(parts.length===1){const b=parseInt(c.block,10);r=isFinite(b)?blockPoint(parts[0],b,c.division):null;
+    if(!r){const m=parts[0].match(/^(\d+)\s+(.*)$/);if(m)r=blockPoint(m[2],+m[1],c.division)}}
   geoCache.set(key,r);return r;
 }
 async function loadStreets(){
