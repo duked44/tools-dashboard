@@ -1,0 +1,119 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            53:c3:be:c8:19:06:d5:15:22:0f:52:63:80:61:12:11
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA OV R36
+        Validity
+            Not Before: Nov  5 00:00:00 2026 GMT
+            Not After : May 22 23:59:59 2027 GMT
+        Subject: C=US, ST=Texas, O=City of Dallas, CN=vgov.dallascityhall.com
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:9c:fe:f9:7e:37:6b:f6:19:0d:fe:b5:8b:40:f3:
+                    99:f4:41:c5:42:2a:c7:67:53:d3:09:52:ff:51:2b:
+                    4e:6c:f9:3c:e5:17:cd:00:08:a3:a7:ee:e7:b3:18:
+                    af:08:d9:b0:f9:13:9a:58:df:36:97:d1:19:40:30:
+                    3e:c9:54:14:e6:bb:8b:17:df:a5:08:5d:22:9a:55:
+                    87:1a:e9:86:5d:2e:68:41:40:58:f7:9b:d7:09:89:
+                    7d:90:f1:6e:dd:80:e9:05:24:6d:84:9d:c8:c6:6d:
+                    ab:34:00:bd:0d:7c:c5:a7:93:99:68:d0:01:fa:0b:
+                    47:63:97:61:56:04:a8:f4:aa:1c:6f:7c:0c:a7:43:
+                    6a:c3:7b:cf:80:b8:cc:e5:07:ca:d0:d0:80:dd:cf:
+                    17:f3:2a:ce:8f:61:7e:6a:35:49:74:9f:05:02:ec:
+                    9b:ae:19:9c:31:03:a5:75:2f:af:f8:47:1b:c0:a7:
+                    c5:1e:3f:7f:e6:99:6c:df:f8:ac:f8:e2:0b:57:2d:
+                    e4:02:d2:da:69:4a:77:b1:72:47:86:2c:95:fc:27:
+                    86:6e:61:43:41:c4:23:8e:8e:0f:3b:c5:ce:32:bc:
+                    f5:4b:86:bd:c8:9f:55:5c:12:56:6e:75:f9:b9:97:
+                    93:4d:4b:b4:aa:e9:31:70:9e:cd:39:a6:97:06:4d:
+                    18:0f
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Authority Key Identifier: 
+                E3:66:74:BB:70:68:8D:2C:5D:4E:0E:A6:4A:8F:9B:37:22:9C:82:92
+            X509v3 Subject Key Identifier: 
+                BF:77:07:91:AD:15:CC:9F:C7:4E:78:49:64:5F:A7:0F:5D:F5:5F:94
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Certificate Policies: 
+                Policy: 1.3.6.1.4.1.6449.1.2.1.3.4
+                  CPS: https://sectigo.com/CPS
+                Policy: 2.23.140.1.2.2
+            X509v3 CRL Distribution Points: 
+                Full Name:
+                  URI:http://crl.sectigo.com/SectigoPublicServerAuthenticationCAOVR36.crl
+
+            Authority Information Access: 
+                CA Issuers - URI:http://crt.sectigo.com/SectigoPublicServerAuthenticationCAOVR36.crt
+                OCSP - URI:http://ocsp.sectigo.com
+            X509v3 Subject Alternative Name: 
+                DNS:vgov.dallascityhall.com, DNS:www.vgov.dallascityhall.com
+            CT Precertificate SCTs: 
+                Signed Certificate Timestamp:
+                    Version   : v1 (0x0)
+                    Log ID    : 59:6E:6C:33:86:94:B2:59:72:A2:56:C8:A0:E8:DD:90:
+                                4A:76:E8:08:3D:DA:87:3B:01:08:38:28:14:3C:EE:59
+                    Timestamp : Nov  5 00:08:07.444 2026 GMT
+                    Extensions: 00:00:05:00:1C:95:E1:40
+                    Signature : ecdsa-with-SHA256
+                                30:46:02:21:00:89:AB:71:49:A9:74:43:61:14:48:C5:
+                                C3:29:F1:74:33:72:61:CA:DF:DF:06:6D:41:02:F5:12:
+                                D9:21:1D:6D:78:02:21:00:BE:3D:8F:00:AF:95:4D:10:
+                                00:2D:27:F6:AB:AB:1F:B7:0A:C5:3D:B8:35:CF:A8:F0:
+                                15:8B:E0:5F:70:98:8B:E1
+                Signed Certificate Timestamp:
+                    Version   : v1 (0x0)
+                    Log ID    : D6:D5:8D:A9:D0:17:53:F3:6A:4A:A0:C7:57:49:02:AF:
+                                EB:C7:DC:2C:D3:8C:D9:F7:64:C8:0C:89:19:1E:9F:02
+                    Timestamp : Nov  5 00:08:07.476 2026 GMT
+                    Extensions: none
+                    Signature : ecdsa-with-SHA256
+                                30:44:02:20:34:96:B5:FE:BD:28:A2:6F:CC:D1:3F:DA:
+                                E0:A6:14:43:E7:DF:8B:90:84:EC:58:5B:F8:B5:5F:D6:
+                                65:90:F7:90:02:20:5A:D8:75:FA:9A:F4:A6:ED:6F:33:
+                                1C:4F:AB:08:6D:1F:C1:03:B5:49:39:6E:A2:AE:2B:69:
+                                A9:14:47:25:B8:67
+                Signed Certificate Timestamp:
+                    Version   : v1 (0x0)
+                    Log ID    : 8E:CA:47:0B:AC:DE:6A:F3:A2:06:B0:A4:7A:84:B7:46:
+                                FE:1F:C6:BF:95:3E:25:E6:9B:4E:E4:02:48:F3:C6:E8
+                    Timestamp : Nov  5 00:08:08.147 2026 GMT
+                    Extensions: 00:00:05:00:38:9D:24:AD
+                    Signature : ecdsa-with-SHA256
+                                30:46:02:21:00:AF:E8:C9:3F:90:63:AA:BD:5B:29:89:
+                                13:6C:20:DE:6B:D0:E4:DD:66:7D:4D:1B:B9:C5:A3:A3:
+                                C4:2F:8F:8C:C6:02:21:00:EA:19:54:30:A4:DB:FB:A7:
+                                69:7B:A2:63:18:CE:D6:EB:D0:8E:10:DB:96:6D:19:E5:
+                                50:8F:04:BB:85:EE:CA:8D
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        03:fe:d7:8d:89:0f:23:5a:58:ad:34:68:b6:08:20:91:53:51:
+        74:df:dc:8b:34:58:36:ca:e2:95:3a:ca:ca:b6:9e:50:45:3c:
+        1f:06:ac:f4:51:2b:9f:6a:7e:26:e0:64:15:87:3b:da:75:8d:
+        b8:27:5c:6f:ba:8b:48:48:39:97:98:97:b8:c9:99:39:bc:fd:
+        69:db:13:2d:01:f9:e8:78:b3:f2:e9:18:32:85:72:f2:d9:bb:
+        e7:05:af:23:fa:a4:6a:6f:26:d1:36:d5:d5:5d:e7:22:be:30:
+        de:10:73:b0:77:a5:c7:99:b5:2e:b7:a4:21:9d:35:20:73:b4:
+        b1:07:be:d4:a1:73:fe:f6:01:d4:87:b5:32:14:0c:4d:6c:8a:
+        20:85:7a:87:27:35:07:6d:d9:bd:ae:72:49:de:51:64:da:0f:
+        56:b6:04:c7:5f:ed:cb:4c:41:42:60:5f:87:37:41:e1:a7:c1:
+        45:9b:96:fe:71:38:13:2c:54:01:6f:76:e2:b4:50:71:53:2d:
+        7d:1f:4c:de:e5:f7:a1:a9:78:fe:b8:9c:71:64:32:46:52:27:
+        ae:cb:f0:ba:49:88:6c:db:5c:8f:1f:d0:d1:36:cd:f5:67:1f:
+        e6:78:18:14:ad:3a:e8:48:47:93:02:9f:2c:4f:5b:0a:21:1d:
+        9e:73:06:cf:2c:cd:9c:c1:63:66:f6:dc:70:03:02:9d:88:8a:
+        ee:58:cc:15:61:6a:e5:01:7e:2d:d1:a2:10:48:9a:1c:d0:46:
+        e1:c8:48:15:bd:aa:99:63:b1:18:f4:7b:e0:24:f9:69:23:d5:
+        17:8e:68:73:d0:e9:dd:27:ad:9c:7e:a3:2c:8f:46:ca:49:dd:
+        06:6c:8e:d6:18:3f:8e:03:03:eb:83:00:3d:4a:3c:1f:02:61:
+        c0:32:04:2f:65:7a:86:61:22:a1:ad:68:98:6b:cf:48:e5:99:
+        85:2f:8d:55:88:28:d8:1f:96:20:ca:a2:72:5b:48:8c:61:96:
+        38:23:f3:66:11:18
