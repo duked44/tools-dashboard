@@ -10,31 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch page and scripts
+      - name: Check feed and geocoder access
         run: |
-          mkdir -p probe/js
-          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
-          curl -sSL -A "$UA" -o probe/page.html "https://dallascityhall.com/departments/fire-rescue/Pages/active-incidents.aspx" || true
-          ls -la probe
-          grep -oiE '<script[^>]+src="[^"]+"' probe/page.html | sed -E 's/.*src="([^"]+)".*/\1/' > probe/scripts.txt || true
-          cat probe/scripts.txt
-          i=0
-          while read -r s; do
-            case "$s" in http*) u="$s";; //*) u="https:$s";; /*) u="https://dallascityhall.com$s";; *) u="https://dallascityhall.com/departments/fire-rescue/Pages/$s";; esac
-            i=$((i+1)); curl -sSL -A "$UA" -m 20 -o "probe/js/$i.js" "$u" || true; echo "$i $u" >> probe/js/index.txt
-          done < probe/scripts.txt
-          # every URL-ish string that could be the calls feed
-          grep -ohiE '(https?:)?//[A-Za-z0-9./_?=&%-]*(active|call|incident|cad|fire|json|svc|asmx|api)[A-Za-z0-9./_?=&%-]*|["'"'"'][^"'"'"' ]*(activecall|ActiveCall|incident|Incident|\.svc|\.asmx|_api|/api/)[^"'"'"' ]*["'"'"']' probe/page.html probe/js/*.js 2>/dev/null | sort -u > probe/endpoints.txt || true
-          # inline scripts that mention calls
-          python3 - <<'PY'
-          import re
-          s=open('probe/page.html',encoding='utf-8',errors='ignore').read()
-          blocks=re.findall(r'<script[^>]*>(.*?)</script>',s,re.S|re.I)
-          hits=[b for b in blocks if re.search(r'active|incident|call',b,re.I)]
-          open('probe/inline.txt','w').write('\n\n=====\n\n'.join(h[:6000] for h in hits))
-          PY
-          wc -c probe/* probe/js/* || true
+          mkdir -p probe2
+          O="Origin: https://duked44.github.io"
+          curl -sS -m 30 -D probe2/feed.headers -H "$O" -o probe2/feed.txt "https://vgov.dallascityhall.com/data/dfr-active-calls.txt" || echo "feed failed" >> probe2/errors.txt
+          curl -sS -m 30 -X OPTIONS -D probe2/feed.options -H "$O" -H "Access-Control-Request-Method: GET" -o /dev/null "https://vgov.dallascityhall.com/data/dfr-active-calls.txt" || true
+          curl -sS -m 30 -D probe2/geo.headers -H "$O" -o probe2/geo.json "https://gis.dallascityhall.com/arcgis/rest/services/Crm_public/CrmDallasStreetsLocator/GeocodeServer/findAddressCandidates?outFields=*&maxLocations=1&outSR=4326&f=pjson&Single+Line+Input=8300%20Park%20Ln" || echo "geo failed" >> probe2/errors.txt
+          head -c 3000 probe2/feed.txt; echo; cat probe2/feed.headers probe2/geo.headers
       - name: Commit results
         run: |
           git config user.name "probe-bot"; git config user.email "actions@users.noreply.github.com"
-          git add probe; git commit -m "DFR probe results" || true; git push
+          git add probe2; git commit -m "DFR probe 2 results" || true; git push
