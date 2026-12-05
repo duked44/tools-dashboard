@@ -1,0 +1,17 @@
+HTTP/2 200 
+cache-control: public, must-revalidate, max-age=0
+content-type: text/plain;charset=UTF-8
+expires: Thu, 01 Jan 1970 00:00:00 GMT
+etag: "1a1ce8ba"
+vary: Origin
+server: Microsoft-IIS/10.0
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+access-control-allow-origin: https://duked44.github.io
+access-control-allow-credentials: true
+server: 
+x-aspnet-version: 4.0.30319
+x-powered-by: ASP.NET
+date: Sat, 05 Dec 2026 04:58:36 GMT
+content-length: 1093
+

@@ -1,0 +1,53 @@
+{
+ "spatialReference": {
+  "wkid": 4326,
+  "latestWkid": 4326
+ },
+ "candidates": [
+  {
+   "address": "8300 PARK LN, DALLAS, TX, 75231",
+   "location": {
+    "x": -96.762590741740127,
+    "y": 32.871206221517596
+   },
+   "score": 100,
+   "attributes": {
+    "Score": 100,
+    "Match_addr": "8300 PARK LN, DALLAS, TX, 75231",
+    "Addr_type": "StreetAddress",
+    "AddNum": "8300",
+    "AddNumFrom": "8300",
+    "AddNumTo": "8398",
+    "Side": "R",
+    "StPreDir": "",
+    "StPreType": "",
+    "StName": "PARK",
+    "StType": "LN",
+    "StDir": "",
+    "StAddr": "8300 PARK LN",
+    "City": "DALLAS",
+    "County": "113",
+    "State": "TX",
+    "StateAbbr": "",
+    "RegionAbbr": "",
+    "ZIP": "75231",
+    "Country": "USA",
+    "LangCode": "",
+    "Distance": 0,
+    "DisplayX": 2501882.6756350002,
+    "DisplayY": 7004299.5959320003,
+    "Xmin": null,
+    "Xmax": null,
+    "Ymin": null,
+    "Ymax": null,
+    "User_fld": "26-U"
+   },
+   "extent": {
+    "xmin": -96.764389385832274,
+    "ymin": 32.869407577425449,
+    "xmax": -96.760792097647979,
+    "ymax": 32.873004865609744
+   }
+  }
+ ]
+}
