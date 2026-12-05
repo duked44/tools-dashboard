@@ -1,0 +1,38 @@
+name: Build Dallas street lookup
+
+on:
+  schedule:
+    - cron: "41 9 3 * *"   # monthly; street address ranges rarely change
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - calls-data/build_streets.py
+      - .github/workflows/calls-streets.yml
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Census TIGER/Line address ranges for Dallas County
+        run: |
+          for y in 2025 2024; do
+            if curl -fsSL --retry 3 -o addrfeat.zip "https://www2.census.gov/geo/tiger/TIGER${y}/ADDRFEAT/tl_${y}_48113_addrfeat.zip"; then
+              mv addrfeat.zip "tl_${y}_48113_addrfeat.zip"; echo "Using ${y}"; break
+            fi
+          done
+          ls -la tl_*_48113_addrfeat.zip
+      - name: Build street lookup
+        run: |
+          pip install pyshp
+          python3 calls-data/build_streets.py tl_*_48113_addrfeat.zip calls-data
+      - name: Commit if changed
+        run: |
+          git config user.name "calls-streets-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add calls-data/streets.json
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Update Dallas street lookup" && git pull --rebase && git push; fi
